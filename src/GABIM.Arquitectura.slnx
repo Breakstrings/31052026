@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="GABIM.Arquitectura.App/GABIM.Arquitectura.App.csproj" />
+  <Project Path="GABIM.Arquitectura.Core/GABIM.Arquitectura.Core.csproj" />
+  <Project Path="GABIM.Arquitectura.Mcp/GABIM.Arquitectura.Mcp.csproj" />
+  <Project Path="GABIM.Arquitectura.Services/GABIM.Arquitectura.Services.csproj" />
+  <Project Path="GABIM.Arquitectura.Transversal/GABIM.Arquitectura.Transversal.csproj" />
+  <Project Path="GABIM.Arquitectura.UI/GABIM.Arquitectura.UI.csproj" />
+</Solution>

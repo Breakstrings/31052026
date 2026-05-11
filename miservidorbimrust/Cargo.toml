@@ -1,0 +1,33 @@
+[package]
+name = "miservidorbimrust"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Async runtime and Web Framework
+tokio = { version = "1.40", features = ["full"] }
+tokio-stream = "0.1"
+axum = "0.7"
+
+# gRPC and Resilience
+tonic = "0.12"
+prost = "0.13"
+tower = { version = "0.5", features = ["limit", "timeout"] }
+# Note: tower-resilience is a conceptual crate name in the report, usually implemented via tower::timeout / tower::retry or custom circuits. Let's use standard tower components.
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "postgres", "uuid", "json", "chrono"] }
+pgvector = { version = "0.3", features = ["sqlx", "halfvec"] }
+half = "2.4" # for 16-bit float manipulation
+
+# Serialization and Utilities
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.10", features = ["v4", "serde"] }
+chrono = "0.4"
+dotenvy = "0.15"
+async-trait = "0.1"
+
+[build-dependencies]
+tonic-build = "0.12"
+protoc-bin-vendored = "3.0.0"

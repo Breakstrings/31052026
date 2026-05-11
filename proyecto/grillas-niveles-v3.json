@@ -1,0 +1,486 @@
+{
+  "levels": [
+    {
+      "nombre_nivel": "NV-CM",
+      "elevacion_base_m": -1.5,
+      "tipo_nivel": "Cimentación",
+      "crear_planta": true
+    },
+    {
+      "nombre_nivel": "NV-00",
+      "elevacion_base_m": 0.0,
+      "tipo_nivel": "Acceso",
+      "crear_planta": true
+    },
+    {
+      "nombre_nivel": "NV-01",
+      "elevacion_base_m": 3.5,
+      "tipo_nivel": "Planta",
+      "crear_planta": true
+    },
+    {
+      "nombre_nivel": "NV-02",
+      "elevacion_base_m": 7.0,
+      "tipo_nivel": "Planta",
+      "crear_planta": true
+    },
+    {
+      "nombre_nivel": "Cubierta",
+      "elevacion_base_m": 10.5,
+      "tipo_nivel": "Cubierta",
+      "crear_planta": true
+    }
+  ],
+  "grids": [
+    {
+      "name": "1",
+      "start_x_m": 0.0,
+      "start_y_m": 0.0,
+      "end_x_m": 14.0,
+      "end_y_m": 0.0,
+      "nombre_nivel": "NV-CM",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "2",
+      "start_x_m": 0.0,
+      "start_y_m": 3.0,
+      "end_x_m": 14.0,
+      "end_y_m": 3.0,
+      "nombre_nivel": "NV-CM",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "3",
+      "start_x_m": 0.0,
+      "start_y_m": 7.0,
+      "end_x_m": 14.0,
+      "end_y_m": 7.0,
+      "nombre_nivel": "NV-CM",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "4",
+      "start_x_m": 0.0,
+      "start_y_m": 10.0,
+      "end_x_m": 14.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-CM",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "A",
+      "start_x_m": 0.0,
+      "start_y_m": 0.0,
+      "end_x_m": 0.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-CM",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "B",
+      "start_x_m": 3.0,
+      "start_y_m": 0.0,
+      "end_x_m": 3.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-CM",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "C",
+      "start_x_m": 7.0,
+      "start_y_m": 0.0,
+      "end_x_m": 7.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-CM",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "D",
+      "start_x_m": 10.0,
+      "start_y_m": 0.0,
+      "end_x_m": 10.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-CM",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "E",
+      "start_x_m": 14.0,
+      "start_y_m": 0.0,
+      "end_x_m": 14.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-CM",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "1",
+      "start_x_m": 0.0,
+      "start_y_m": 0.0,
+      "end_x_m": 14.0,
+      "end_y_m": 0.0,
+      "nombre_nivel": "NV-00",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "2",
+      "start_x_m": 0.0,
+      "start_y_m": 3.0,
+      "end_x_m": 14.0,
+      "end_y_m": 3.0,
+      "nombre_nivel": "NV-00",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "3",
+      "start_x_m": 0.0,
+      "start_y_m": 7.0,
+      "end_x_m": 14.0,
+      "end_y_m": 7.0,
+      "nombre_nivel": "NV-00",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "4",
+      "start_x_m": 0.0,
+      "start_y_m": 10.0,
+      "end_x_m": 14.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-00",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "A",
+      "start_x_m": 0.0,
+      "start_y_m": 0.0,
+      "end_x_m": 0.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-00",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "B",
+      "start_x_m": 3.0,
+      "start_y_m": 0.0,
+      "end_x_m": 3.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-00",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "C",
+      "start_x_m": 7.0,
+      "start_y_m": 0.0,
+      "end_x_m": 7.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-00",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "D",
+      "start_x_m": 10.0,
+      "start_y_m": 0.0,
+      "end_x_m": 10.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-00",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "E",
+      "start_x_m": 14.0,
+      "start_y_m": 0.0,
+      "end_x_m": 14.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-00",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "1",
+      "start_x_m": 0.0,
+      "start_y_m": 0.0,
+      "end_x_m": 14.0,
+      "end_y_m": 0.0,
+      "nombre_nivel": "NV-01",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "2",
+      "start_x_m": 0.0,
+      "start_y_m": 3.0,
+      "end_x_m": 14.0,
+      "end_y_m": 3.0,
+      "nombre_nivel": "NV-01",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "3",
+      "start_x_m": 0.0,
+      "start_y_m": 7.0,
+      "end_x_m": 14.0,
+      "end_y_m": 7.0,
+      "nombre_nivel": "NV-01",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "4",
+      "start_x_m": 0.0,
+      "start_y_m": 10.0,
+      "end_x_m": 14.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-01",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "A",
+      "start_x_m": 0.0,
+      "start_y_m": 0.0,
+      "end_x_m": 0.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-01",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "B",
+      "start_x_m": 3.0,
+      "start_y_m": 0.0,
+      "end_x_m": 3.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-01",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "C",
+      "start_x_m": 7.0,
+      "start_y_m": 0.0,
+      "end_x_m": 7.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-01",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "D",
+      "start_x_m": 10.0,
+      "start_y_m": 0.0,
+      "end_x_m": 10.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-01",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "E",
+      "start_x_m": 14.0,
+      "start_y_m": 0.0,
+      "end_x_m": 14.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-01",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "1",
+      "start_x_m": 0.0,
+      "start_y_m": 0.0,
+      "end_x_m": 14.0,
+      "end_y_m": 0.0,
+      "nombre_nivel": "NV-02",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "2",
+      "start_x_m": 0.0,
+      "start_y_m": 3.0,
+      "end_x_m": 14.0,
+      "end_y_m": 3.0,
+      "nombre_nivel": "NV-02",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "3",
+      "start_x_m": 0.0,
+      "start_y_m": 7.0,
+      "end_x_m": 14.0,
+      "end_y_m": 7.0,
+      "nombre_nivel": "NV-02",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "4",
+      "start_x_m": 0.0,
+      "start_y_m": 10.0,
+      "end_x_m": 14.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-02",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "A",
+      "start_x_m": 0.0,
+      "start_y_m": 0.0,
+      "end_x_m": 0.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-02",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "B",
+      "start_x_m": 3.0,
+      "start_y_m": 0.0,
+      "end_x_m": 3.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-02",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "C",
+      "start_x_m": 7.0,
+      "start_y_m": 0.0,
+      "end_x_m": 7.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-02",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "D",
+      "start_x_m": 10.0,
+      "start_y_m": 0.0,
+      "end_x_m": 10.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-02",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "E",
+      "start_x_m": 14.0,
+      "start_y_m": 0.0,
+      "end_x_m": 14.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "NV-02",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "1",
+      "start_x_m": 0.0,
+      "start_y_m": 0.0,
+      "end_x_m": 14.0,
+      "end_y_m": 0.0,
+      "nombre_nivel": "Cubierta",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "2",
+      "start_x_m": 0.0,
+      "start_y_m": 3.0,
+      "end_x_m": 14.0,
+      "end_y_m": 3.0,
+      "nombre_nivel": "Cubierta",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "3",
+      "start_x_m": 0.0,
+      "start_y_m": 7.0,
+      "end_x_m": 14.0,
+      "end_y_m": 7.0,
+      "nombre_nivel": "Cubierta",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "4",
+      "start_x_m": 0.0,
+      "start_y_m": 10.0,
+      "end_x_m": 14.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "Cubierta",
+      "origen": "A",
+      "destino": "E"
+    },
+    {
+      "name": "A",
+      "start_x_m": 0.0,
+      "start_y_m": 0.0,
+      "end_x_m": 0.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "Cubierta",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "B",
+      "start_x_m": 3.0,
+      "start_y_m": 0.0,
+      "end_x_m": 3.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "Cubierta",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "C",
+      "start_x_m": 7.0,
+      "start_y_m": 0.0,
+      "end_x_m": 7.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "Cubierta",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "D",
+      "start_x_m": 10.0,
+      "start_y_m": 0.0,
+      "end_x_m": 10.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "Cubierta",
+      "origen": "1",
+      "destino": "4"
+    },
+    {
+      "name": "E",
+      "start_x_m": 14.0,
+      "start_y_m": 0.0,
+      "end_x_m": 14.0,
+      "end_y_m": 10.0,
+      "nombre_nivel": "Cubierta",
+      "origen": "1",
+      "destino": "4"
+    }
+  ]
+}

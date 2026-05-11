@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>GABIM.Arquitectura</Name>
+    <Assembly>GABIM.Arquitectura\GABIM.Arquitectura.App.dll</Assembly>
+    <AddInId>F578C273-DA8E-4C77-B284-C11192B32CB2</AddInId>
+    <FullClassName>GABIM.Arquitectura.App.McpRevitApp</FullClassName>
+    <VendorId>GABIM</VendorId>
+    <VendorDescription>GABIM - Arquitectura Gemela | Servidor MCP para Revit 2026</VendorDescription>
+  </AddIn>
+  <ManifestSettings>
+    <UseRevitContext>False</UseRevitContext>
+    <ContextName>GABIM_Arquitectura_Context</ContextName>
+  </ManifestSettings>
+</RevitAddIns>

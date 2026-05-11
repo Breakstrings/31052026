@@ -1,0 +1,75 @@
+syntax = "proto3";
+package gabim.datum.v1;
+
+// ============================================================
+// GABIM Datum Service - Contract for Grids, Levels and Axes
+// ============================================================
+// UNITS: All coordinates travel in meters (double).
+// CONVERSION: Revit (C#) converts to internal feet with UnitUtils.
+// IDEMPOTENCY: Each payload requires idempotency_key (UUID v4).
+// HOSTING: Absolute placement plus parametric metadata (SharedParameters).
+// ============================================================
+
+message Point3D {
+  double x = 1; // Meters
+  double y = 2;
+  double z = 3;
+}
+
+message LineCurve {
+  Point3D start = 1;
+  Point3D end = 2;
+}
+
+message ArcCurve {
+  Point3D center = 1;
+  Point3D start = 2;
+  Point3D end = 3;
+  double radius_m = 4;
+  Point3D normal = 5; // Unit vector for coplanarity (default: Z+)
+}
+
+message NurbSplineCurve {
+  repeated Point3D control_points = 1;
+  repeated double knots = 2;
+  int32 degree = 3; // 3 = cubic (standard Revit)
+}
+
+message CurveDefinition {
+  oneof geometry_type {
+    LineCurve line = 1;
+    ArcCurve arc = 2;
+    NurbSplineCurve spline = 3;
+  }
+}
+
+message DatumPayload {
+  string idempotency_key = 1;       // UUID v4 for deterministic UPSERT
+  string element_name = 2;          // "E-1", "NIV-00", "A-B"
+  string host_level_ref = 3;        // Level ID/name (parametric metadata)
+  string host_grid_ref = 4;         // Grid ID/name (parametric metadata)
+  double offset_mm = 5;             // Perpendicular offset (<1.6mm ignored in C#)
+  CurveDefinition geometry = 6;     // Base geometry
+  map<string, string> lod500_metadata = 7; // idGalaxy, disciplina, tipo, etc.
+}
+
+message BatchDatumRequest {
+  repeated DatumPayload datums = 1;
+  int32 chunk_size = 2;             // Recommended: 1000 to balance RAM/VRAM
+  bool enforce_parametric_binding = 3; // false = absolute placement + metadata
+  int32 timeout_seconds = 4;        // Dynamic deadline (example: 15s per batch)
+}
+
+message BatchDatumResponse {
+  string correlation_id = 1;
+  int32 total_processed = 2;
+  int32 tolerance_clamped = 3;      // Segments <1.6mm ignored
+  int32 parametric_bindings_applied = 4;
+  repeated string fatal_errors = 5; // Errors that aborted the transaction
+}
+
+service DatumService {
+  // Unary RPC for controlled batches.
+  // The server can internally stream when chunk_size exceeds its threshold.
+  rpc SubmitDatumBatch (BatchDatumRequest) returns (BatchDatumResponse);
+}

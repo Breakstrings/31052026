@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIM-BOT | Orchestrator Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="glass">
+            <div class="logo">
+                <span class="highlight">BIM-BOT</span> Architecture
+            </div>
+            <nav>
+                <button class="active">Carga Datum</button>
+                <button>Estado DB</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h1>Panel de Orquestación <span class="gradient-text">BIM-BOT</span></h1>
+                <p>Carga de Niveles y Ejes para esquema <strong>"Grilla-Nivel"</strong></p>
+            </section>
+
+            <div class="dashboard-grid">
+                <!-- Carga de Datos -->
+                <div class="card glass">
+                    <h2>📥 Carga de Infraestructura</h2>
+                    <div class="tab-content">
+                        <form id="level-form">
+                            <h3>Nivel</h3>
+                            <div class="form-row">
+                                <input type="text" id="level-name" placeholder="Nombre (ej. NIV-01)" required>
+                                <input type="number" id="level-elev" step="0.01" placeholder="Elevación (m)">
+                                <input type="number" id="level-height" step="0.01" placeholder="Altura (m)">
+                            </div>
+                            <button type="submit" class="btn-primary">Enviar a BIM-BOT DB</button>
+                        </form>
+                        <hr>
+                        <form id="grid-form">
+                            <h3>Eje / Grilla</h3>
+                            <div class="form-row">
+                                <input type="text" id="grid-name" placeholder="ID (ej. 1)" required>
+                                <select id="grid-type">
+                                    <option value="Longitudinal">Longitudinal</option>
+                                    <option value="Transversal">Transversal</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="grid-origin" placeholder="Origen">
+                                <input type="text" id="grid-dest" placeholder="Destino">
+                                <input type="number" id="grid-len" step="0.01" placeholder="Longitud (m)">
+                            </div>
+                            <button type="submit" class="btn-secondary">Registrar en BIM-BOT DB</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Monitor de Revit (Manual e Independiente) -->
+                <div class="card glass monitor-card">
+                    <h2>🖥️ Monitor Revit (Puerto 5000)</h2>
+                    <div id="monitor-status" class="status-box offline">
+                        Estado: Desconectado
+                    </div>
+                    <button id="btn-connect-monitor" class="btn-outline">Activar Monitoreo Real-Time</button>
+                    <div id="revit-progress" class="mini-logs">
+                        <!-- Aquí irán solo los progresos de Revit -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Orquestación Global -->
+            <div class="dashboard-grid orchestrator-grid">
+                <section class="orchestrator-panel glass">
+                    <div class="card-header">
+                        <h2>🚀 Orquestación Global</h2>
+                        <p>Sincroniza la DB con el modelo Revit activo.</p>
+                    </div>
+                    <div class="sync-actions">
+                        <button id="btn-sync-all" class="btn-primary-gradient">Construir Proyecto en Revit</button>
+                    </div>
+                </section>
+
+                <section class="import-panel glass">
+                    <div class="card-header">
+                        <h2>📂 Importación Masiva</h2>
+                        <p>Carga un archivo <strong>.json</strong> para alimentar la base de datos.</p>
+                    </div>
+                    <div class="import-actions">
+                        <input type="file" id="file-import" accept=".json,.md" style="display: none;">
+                        <button id="btn-upload-trigger" class="btn-outline">Seleccionar Archivo</button>
+                        <span id="file-name-display" class="file-status">Ningún archivo seleccionado</span>
+                        <button id="btn-process-import" class="btn-secondary" disabled>Inyectar en BIM-BOT</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Logs de Base de Datos -->
+            <section class="sync-monitor glass">
+                <div class="monitor-header">
+                    <h3>Registro de Operaciones DB</h3>
+                    <span class="status-badge online">BIM-BOT DB: Conectada</span>
+                </div>
+                <div id="sync-logs" class="logs">
+                    <div class="log-entry">Sistema listo para carga en esquema "Grilla-Nivel".</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
+    <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
